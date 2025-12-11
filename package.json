@@ -28,6 +28,7 @@
     "update": "npm run update:core && npm run update:formula && npm run update:formatters",
     "update:mappings": "node tools/update-mappings.js",
     "create:custom-component": "node tools/forms-scaffolder.js",
+    "start:form-server": "node server.js",
     "postinstall": "npx playwright install chromium"
   },
   "c8": {

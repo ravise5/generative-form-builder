@@ -17,3 +17,6 @@ helix-importer-ui
 /playwright/.cache/
 test/e2e/reports/
 LoginAuth.json
+
+# Auto-generated form HTML
+workspace/form.html

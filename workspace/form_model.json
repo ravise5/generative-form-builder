@@ -1,0 +1,25 @@
+{
+    "fieldType": "form",
+    "fd:version": "2.1",
+    "title": "Simple Form",
+    "items": [
+        {
+            "name": "text_field",
+            "fieldType": "text-input",
+            "type": "string",
+            "label": {
+                "value": "Enter Text"
+            },
+            "required": false
+        },
+        {
+            "name": "date_field",
+            "fieldType": "date-input",
+            "type": "string",
+            "label": {
+                "value": "Select Date"
+            },
+            "required": false
+        }
+    ]
+}

@@ -41,6 +41,120 @@ npm run lint
 1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
 1. Open the `{repo}` directory in your favorite IDE and start coding :)
 
+## Architecture
+
+The Generative Form Builder follows a Model-View architecture where form definitions are created in **Form JSON** format and rendered using a runtime system.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TB
+    Architect[AEM Forms Architect]
+    FormJSON[Form Content in Form JSON]
+    View[Form Block View<br/>HTML & Event Listeners]
+    Model[AF Core Runtime Model<br/>Handles Logic of Forms]
+    
+    Styling[Styling]
+    CustomComp[Custom Component]
+    VisualRules[Visual Rules]
+    CustomFunc[Custom Function]
+    
+    Architect --> FormJSON
+    FormJSON --> View
+    FormJSON --> Model
+    
+    Styling -.-> View
+    CustomComp -.-> View
+    VisualRules -.-> Model
+    CustomFunc -.-> Model
+    
+    View <--> |Bidirectional Communication| Model
+    
+    style View fill:#90EE90
+    style Model fill:#90EE90
+    style Styling fill:#FFA07A
+    style CustomComp fill:#FFA07A
+    style VisualRules fill:#FFA07A
+    style CustomFunc fill:#FFA07A
+```
+
+<details>
+<summary>ASCII Diagram (click to expand)</summary>
+
+```
+                                ┌─────────────────┐
+                                │  AEM Forms      │
+                                │   Architect     │
+                                └────────┬────────┘
+                                         │
+                                         ▼
+                                ┌─────────────────┐
+                                │  Form Content   │
+                                │  in Form JSON   │
+                                └────────┬────────┘
+                                         │
+                    ┌────────────────────┼────────────────────┐
+                    ▼                    ▼                    ▼
+         ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐
+         │     Styling      │──▶│  Form Block View │   │ Custom Component │
+         │                  │   │                  │   │                  │
+         └──────────────────┘   │ HTML & Event     │◀──┘──────────────────┘
+                                │   Listeners      │
+                                └────────┬─────────┘
+                                         │
+                                         │ Bidirectional
+                                         │ Communication
+                                         │
+                                         ▼
+                                ┌─────────────────────┐
+                                │  AF Core Runtime    │
+                                │      Model          │
+                                │                     │
+                                │ Handles Logic of    │
+                                │      Forms          │
+                                └──────────┬──────────┘
+                                           ▲
+                    ┌──────────────────────┼──────────────────────┐
+                    │                      │                      │
+         ┌──────────────────┐   ┌──────────────────┐   ┌──────────────────┐
+         │  Visual Rules    │──▶│                  │◀──│ Custom Function  │
+         │                  │   │                  │   │                  │
+         └──────────────────┘   └──────────────────┘   └──────────────────┘
+```
+
+</details>
+
+### How It Works
+
+1. **Form Content in Form JSON**: The AEM Forms Architect creates form definitions using Form JSON format, which is a structured configuration that describes the form fields, layout, validation rules, and business logic.
+
+2. **Form Block View** (Green): 
+   - Renders the HTML markup for form components
+   - Handles user interactions through event listeners
+   - Updates the model when users interact with the form
+   - Receives updates from the model and reflects changes in the UI
+   - Can be enhanced with **custom components** and **styling**
+
+3. **AF Core Runtime Model** (Green):
+   - Manages the form state and data
+   - Evaluates business logic defined via **visual rules** and **custom functions**
+   - Handles form validation, calculations, and conditional logic
+   - Communicates changes back to the view for rendering
+
+4. **Extension Points** (Coral/Pink):
+   - **Styling**: Custom CSS to control the visual appearance of forms
+   - **Custom Components**: New field types and UI components
+   - **Visual Rules**: Declarative business logic without code
+   - **Custom Functions**: JavaScript functions for complex computations
+
+### Communication Flow
+
+The View and Model communicate bidirectionally:
+- **View → Model**: User interactions (field changes, button clicks) update the model state
+- **Model → View**: Business logic evaluation triggers UI updates (show/hide fields, update values, display errors)
+
+This separation allows for clean architecture where presentation is decoupled from business logic.
+
 ## Custom Form Components
 
 Create custom form components using the interactive scaffolder:
