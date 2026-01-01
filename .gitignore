@@ -19,4 +19,10 @@ helix-importer-ui
 /playwright/.cache/
 test/e2e/reports/
 LoginAuth.json
+<<<<<<< HEAD
 >>>>>>> 07b9253 (Initial commit)
+=======
+
+# Auto-generated form HTML
+workspace/form.html
+>>>>>>> 3a0f23e (commiting inital changes)
